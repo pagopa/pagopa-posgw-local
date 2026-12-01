@@ -70,7 +70,7 @@ const buildPosition = (iupd, status) => ({
           iuv: '02000000000000001',
           amount: 10000,
           description: 'Mock installment',
-          dueDate: '2099-12-31T23:59:59',
+          dueDate: '2099-12-31T23:59:59Z',
           status: 'UNPAID',
           transfer: [
             {
