@@ -61,19 +61,24 @@ You can check data persisted to either Mongo, Redis or SigNoz for example with t
 
 External systems are replaced by mocks, each documented in its own folder:
 
-| service    | description                                  | url                                              | docs                                     |
-|------------|----------------------------------------------|--------------------------------------------------|------------------------------------------|
-| `ec-mock`  | Mock of the EC authorization-request API     | http://localhost:${EC_MOCK_PORT} (default 3000)  | [ec-mock/README.md](ec-mock/README.md)   |
-| `psp-mock` | Mock of the PSP ("tesoriere") POS layer APIs | http://localhost:${PSP_MOCK_PORT} (default 3001) | [psp-mock/README.md](psp-mock/README.md) |
-| `gpd-mock` | Mock of the Debt Position POS v3 API         | http://localhost:${GPD_MOCK_PORT} (default 3002) | [gpd-mock/README.md](gpd-mock/README.md) |
+| service            | description                                                      | url                                                      | docs                                                     |
+|--------------------|------------------------------------------------------------------|----------------------------------------------------------|----------------------------------------------------------|
+| `ec-mock`          | Mock of the EC authorization-request API                         | http://localhost:${EC_MOCK_PORT} (default 3000)          | [ec-mock/README.md](ec-mock/README.md)                   |
+| `psp-mock`         | Mock of the PSP ("tesoriere") POS layer APIs                     | http://localhost:${PSP_MOCK_PORT} (default 3001)         | [psp-mock/README.md](psp-mock/README.md)                 |
+| `gpd-mock`         | Mock of the Debt Position POS v3 API                             | http://localhost:${GPD_MOCK_PORT} (default 3002)         | [gpd-mock/README.md](gpd-mock/README.md)                 |
+| `psp-service-mock` | Mock of the `pagopa-posgw-psp-service` terminal list API         | http://localhost:${PSP_SERVICE_MOCK_PORT} (default 3003) | [psp-service-mock/README.md](psp-service-mock/README.md) |
+
+`psp-mock` stands in for the external PSP, called by `pagopa-posgw-psp-service`;
+`psp-service-mock` stands in for `pagopa-posgw-psp-service` itself, called by
+`pagopa-posgw-ci-service`.
 
 ##### Mocks through Traefik
 
 The mocks are also exposed by Traefik at `http://localhost:8000/<mock-name>/...`
-(`/ec-mock`, `/psp-mock`, `/gpd-mock`); the prefix is stripped before
+(`/ec-mock`, `/psp-mock`, `/gpd-mock`, `/psp-service-mock`); the prefix is stripped before
 forwarding.
 
-For `ec-mock` and `gpd-mock`, Traefik sets the `X-Mock-Response`
+For `ec-mock`, `gpd-mock` and `psp-service-mock`, Traefik sets the `X-Mock-Response`
 request header (overriding the client's), so the mocked response is chosen in
 `traefik_conf/conf.yaml`. Change it with `yq`; Traefik reloads the file automatically:
 
@@ -83,6 +88,9 @@ yq -i '.http.middlewares."ec-mock-headers".headers.customRequestHeaders."X-Mock-
 
 # gpd-mock
 yq -i '.http.middlewares."gpd-mock-headers".headers.customRequestHeaders."X-Mock-Response" = "timeout"' traefik_conf/conf.yaml
+
+# psp-service-mock
+yq -i '.http.middlewares."psp-service-mock-headers".headers.customRequestHeaders."X-Mock-Response" = "timeout"' traefik_conf/conf.yaml
 ```
 using https://github.com/mikefarah/yq
 

@@ -332,6 +332,19 @@ services:
     networks:
       - pagopa-posgw-net
 
+  psp-service-mock:
+    container_name: psp-service-mock
+    build:
+      context: .
+      dockerfile: psp-service-mock/Dockerfile.psp-service-mock
+    ports:
+      - "${PSP_SERVICE_MOCK_PORT}:3000"
+    volumes:
+      - ./psp-service-mock/psp-service-mock.json:/config/psp-service-server.json
+      - ./psp-service-mock/middleware.js:/config/middleware.js:ro
+    networks:
+      - pagopa-posgw-net
+
 networks:
   pagopa-posgw-net:
     name: pagopa-posgw-net
