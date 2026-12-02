@@ -27,26 +27,12 @@ http:
       middlewares:
         - gpd-mock-prefix
         - gpd-mock-headers
-    psp-service-mock-router:
-      service: "psp-service-mock"
-      rule: "PathPrefix(`/psp-service-mock`)"
-      middlewares:
-        - psp-service-mock-prefix
-        - psp-service-mock-headers
   middlewares:
     gpd-mock-prefix:
       stripPrefix:
         prefixes:
           - "/gpd-mock"
     gpd-mock-headers:
-      headers:
-        customRequestHeaders:
-          X-Mock-Response: "success"
-    psp-service-mock-prefix:
-      stripPrefix:
-        prefixes:
-          - "/psp-service-mock"
-    psp-service-mock-headers:
       headers:
         customRequestHeaders:
           X-Mock-Response: "success"
@@ -91,7 +77,3 @@ http:
       loadBalancer:
         servers:
           - url: "http://gpd-mock:3000"
-    psp-service-mock:
-      loadBalancer:
-        servers:
-          - url: "http://psp-service-mock:3000"
