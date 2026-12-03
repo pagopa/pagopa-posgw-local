@@ -23,7 +23,7 @@ The following headers are used to construct the upstream URL:
 | Header           | Purpose                                               | Example                                  |
 |------------------|-------------------------------------------------------|------------------------------------------|
 | `X-Host-Url`     | Upstream scheme and host                              | `http://gpd-mock`                        |
-| `X-Host-Port`    | Optional port suffix                                  | `:3000`                                  |
+| `X-Host-Port`    | Optional port suffix                                  | `3000`                                  |
 | `X-Host-Path`    | Upstream request path                                 | `/organizations/77777777777/debtpositions` |
 | `X-Request-Id`   | Request ID, also forwarded upstream when provided    | `forward-test-001`                       |
 
