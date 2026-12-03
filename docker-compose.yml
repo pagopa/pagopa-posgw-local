@@ -301,7 +301,7 @@ services:
       secrets:
         - GITHUB_TOKEN
       args:
-        POSGW_DEBTPOSITION_HANDLER_GIT_REF: ${POSGW_DEBTPOSITION_HANDLER_GIT_REF}
+        POSGW_CI_SERVICE_GIT_REF: ${POSGW_CI_SERVICE_GIT_REF}
       dockerfile: pagopa-posgw-ci-service/Dockerfile.ci-service.${POSGW_CI_SERVICE_COMPILATION_MODE:-native}
     ports:
       - "${POSGW_CI_SERVICE_PORT}:8080"
