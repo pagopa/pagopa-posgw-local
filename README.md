@@ -61,17 +61,19 @@ You can check data persisted to either Mongo, Redis or SigNoz for example with t
 
 External systems are replaced by mocks, each documented in its own folder:
 
-| service    | description                                  | url                                              | docs                                     |
-|------------|----------------------------------------------|--------------------------------------------------|------------------------------------------|
-| `ec-mock`  | Mock of the EC authorization-request API     | http://localhost:${EC_MOCK_PORT} (default 3000)  | [ec-mock/README.md](ec-mock/README.md)   |
-| `psp-mock` | Mock of the PSP ("tesoriere") POS layer APIs | http://localhost:${PSP_MOCK_PORT} (default 3001) | [psp-mock/README.md](psp-mock/README.md) |
-| `gpd-mock` | Mock of the Debt Position POS v3 API         | http://localhost:${GPD_MOCK_PORT} (default 3002) | [gpd-mock/README.md](gpd-mock/README.md) |
+| service                 | description                                     | url                                                           | docs                                                               |
+|-------------------------|-------------------------------------------------|---------------------------------------------------------------|--------------------------------------------------------------------|
+| `ec-mock`               | Mock of the EC authorization-request API        | http://localhost:${EC_MOCK_PORT} (default 3000)                | [ec-mock/README.md](ec-mock/README.md)                             |
+| `psp-mock`              | Mock of the PSP ("tesoriere") POS layer APIs    | http://localhost:${PSP_MOCK_PORT} (default 3001)               | [psp-mock/README.md](psp-mock/README.md)                           |
+| `gpd-mock`              | Mock of the Debt Position POS v3 API            | http://localhost:${GPD_MOCK_PORT} (default 3002)               | [gpd-mock/README.md](gpd-mock/README.md)                           |
+| `node-forwarder-mock`   | Mock of the Node Forwarder API                  | http://localhost:${NODE_FORWARDER_MOCK_PORT} (default 3004)    | [node-forwarder-mock/README.md](node-forwarder-mock/README.md)     |
 
 ##### Mocks through Traefik
 
 The mocks are also exposed by Traefik at `http://localhost:8000/<mock-name>/...`
-(`/ec-mock`, `/psp-mock`, `/gpd-mock`); the prefix is stripped before
-forwarding.
+(`/ec-mock`, `/psp-mock`, `/gpd-mock`, `/node-forwarder-mock`); the prefix is
+stripped before forwarding. The forwarder endpoint is
+`http://localhost:8000/node-forwarder-mock/forward`.
 
 For `ec-mock` and `gpd-mock`, Traefik sets the `X-Mock-Response`
 request header (overriding the client's), so the mocked response is chosen in

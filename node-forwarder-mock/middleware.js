@@ -36,10 +36,14 @@ module.exports = async function (req, res, next) {
   if (req.path !== '/forward' || req.method !== 'POST') {
     return next();
   }
-
+  
   const uri = req.get('X-Host-Url');
   const port = req.get('X-Host-Port');
-  const path = req.get('X-Host-Path');
+  let path = req.get('X-Host-Path');
+  // Check if the path start with a slash and add it if missing
+  if (!(path && path.startsWith('/'))) {
+    path = '/' + path;
+  }
   const requestId = req.get('X-Request-Id');
   const contentType = req.get('Content-Type');
   const logFields = { uri, port, path, requestId, contentType };
@@ -48,8 +52,8 @@ module.exports = async function (req, res, next) {
     reason: 'Forwarding request to upstream service',
   });
 
-  try {
-    const targetUrl = new URL(`${uri}${port ?? ''}${path}`);
+  try {  
+    const targetUrl = new URL(`${uri}${port ? `:${port}` : ''}${path}`);
     const headers = {};
 
     if (requestId) {
