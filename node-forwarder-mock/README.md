@@ -50,6 +50,10 @@ The forwarder is available from the host at `http://localhost:3003`. Other
 containers on `pagopa-posgw-net` can reach it at
 `http://node-forwarder-mock:3000`.
 
+It is also available through Traefik at
+`http://localhost:8000/node-forwarder-mock/forward`. Traefik strips the
+`/node-forwarder-mock` prefix, so the middleware receives `POST /forward`.
+
 ## Logs and lifecycle
 
 Follow the forwarding logs:

@@ -27,6 +27,11 @@ http:
       middlewares:
         - gpd-mock-prefix
         - gpd-mock-headers
+    node-forwarder-mock-router:
+      service: "node-forwarder-mock"
+      rule: "PathPrefix(`/node-forwarder-mock`)"
+      middlewares:
+        - node-forwarder-mock-prefix
   middlewares:
     gpd-mock-prefix:
       stripPrefix:
@@ -36,6 +41,10 @@ http:
       headers:
         customRequestHeaders:
           X-Mock-Response: "success"
+    node-forwarder-mock-prefix:
+      stripPrefix:
+        prefixes:
+          - "/node-forwarder-mock"
     psp-mock-prefix:
       stripPrefix:
         prefixes:
@@ -77,3 +86,7 @@ http:
       loadBalancer:
         servers:
           - url: "http://gpd-mock:3000"
+    node-forwarder-mock:
+      loadBalancer:
+        servers:
+          - url: "http://node-forwarder-mock:3000"
