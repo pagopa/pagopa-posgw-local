@@ -46,7 +46,7 @@ forwarder and the GPD mock it will forward to:
 docker compose up --build --detach node-forwarder-mock gpd-mock
 ```
 
-The forwarder is available from the host at `http://localhost:3003`. Other
+The forwarder is available from the host at `http://localhost:3004`. Other
 containers on `pagopa-posgw-net` can reach it at
 `http://node-forwarder-mock:3000`.
 
