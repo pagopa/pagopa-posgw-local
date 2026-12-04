@@ -10,6 +10,11 @@ http:
       rule: "PathPrefix(`/debtposition-handler`)"
       middlewares:
         - debtposition-handler-prefix
+    ci-service-router:
+      service: "pagopa-posgw-ci-service"
+      rule: "PathPrefix(`/ci-service`)"
+      middlewares:
+        - ci-service-prefix
     ec-mock-router:
       service: "ec-mock"
       rule: "PathPrefix(`/ec-mock`)"
@@ -32,6 +37,11 @@ http:
       rule: "PathPrefix(`/node-forwarder-mock`)"
       middlewares:
         - node-forwarder-mock-prefix
+    psp-service-mock-router:
+      service: "psp-service-mock"
+      rule: "PathPrefix(`/psp-service-mock`)"
+      middlewares:
+        - psp-service-mock-prefix
   middlewares:
     gpd-mock-prefix:
       stripPrefix:
@@ -49,6 +59,10 @@ http:
       stripPrefix:
         prefixes:
           - "/psp-mock"
+    psp-service-mock-prefix:
+      stripPrefix:
+        prefixes:
+          - "/psp-service-mock"
     ec-mock-prefix:
       stripPrefix:
         prefixes:
@@ -65,6 +79,10 @@ http:
       stripPrefix:
         prefixes:
           - "/debtposition-handler"
+    ci-service-prefix:
+      stripPrefix:
+        prefixes:
+          - "/ci-service"
   services:
     pagopa-posgw-transactions-handler:
       loadBalancer:
@@ -74,6 +92,10 @@ http:
       loadBalancer:
         servers:
           - url: "http://pagopa-posgw-debtposition-handler:8080"
+    pagopa-posgw-ci-service:
+      loadBalancer:
+        servers:
+          - url: "http://pagopa-posgw-ci-service:8080"
     ec-mock:
       loadBalancer:
         servers:
@@ -90,3 +112,7 @@ http:
       loadBalancer:
         servers:
           - url: "http://node-forwarder-mock:3000"
+    psp-service-mock:
+      loadBalancer:
+        servers:
+          - url: "http://psp-service-mock:3000"

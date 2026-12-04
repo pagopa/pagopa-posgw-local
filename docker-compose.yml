@@ -293,6 +293,28 @@ services:
       redis:
         condition: service_started
 
+  pagopa-posgw-ci-service:
+    container_name: pagopa-posgw-ci-service
+    env_file: pagopa-posgw-ci-service/ci-service.env
+    build:
+      context: .
+      secrets:
+        - GITHUB_TOKEN
+      args:
+        POSGW_CI_SERVICE_GIT_REF: ${POSGW_CI_SERVICE_GIT_REF}
+      dockerfile: pagopa-posgw-ci-service/Dockerfile.ci-service.${POSGW_CI_SERVICE_COMPILATION_MODE:-native}
+    ports:
+      - "${POSGW_CI_SERVICE_PORT}:8080"
+    networks:
+      - pagopa-posgw-net
+    depends_on:
+      signoz-otel-collector:
+        condition: service_started
+      psp-service-mock:
+        condition: service_started
+      traefik:
+        condition: service_started
+
   ec-mock:
     container_name: ec-mock
     build:
@@ -342,6 +364,19 @@ services:
     volumes:
       - ./node-forwarder-mock/node-forwarder-mock.json:/config/node-forwarder-server.json
       - ./node-forwarder-mock/middleware.js:/config/middleware.js:ro
+    networks:
+      - pagopa-posgw-net  
+      
+  psp-service-mock:
+    container_name: psp-service-mock
+    build:
+      context: .
+      dockerfile: psp-service-mock/Dockerfile.psp-service-mock
+    ports:
+      - "${PSP_SERVICE_MOCK_PORT}:3000"
+    volumes:
+      - ./psp-service-mock/psp-service-mock.json:/config/psp-service-server.json
+      - ./psp-service-mock/middleware.js:/config/middleware.js:ro
     networks:
       - pagopa-posgw-net
 
