@@ -14,4 +14,5 @@ curl -i -X POST http://localhost:3003/pos/terminals -H 'Content-Type: applicatio
 ```
 
 The port defaults to `3003` (`PSP_SERVICE_MOCK_PORT`); inside the Docker network
-use `http://psp-service-mock:3000`.
+use `http://psp-service-mock:3000`, or `http://pagopa-posgw-traefik/psp-service-mock`
+through Traefik (as `pagopa-posgw-ci-service` does).
