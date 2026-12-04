@@ -310,6 +310,8 @@ services:
     depends_on:
       signoz-otel-collector:
         condition: service_started
+      psp-service-mock:
+        condition: service_started
       traefik:
         condition: service_started
 
