@@ -68,6 +68,7 @@ External systems are replaced by mocks, each documented in its own folder:
 | `gpd-mock`              | Mock of the Debt Position POS v3 API                             | http://localhost:${GPD_MOCK_PORT} (default 3002)               | [gpd-mock/README.md](gpd-mock/README.md)                            |
 | `psp-service-mock`      | Mock of the `pagopa-posgw-psp-service` terminal list API         | http://localhost:${PSP_SERVICE_MOCK_PORT} (default 3003)       | [psp-service-mock/README.md](psp-service-mock/README.md)            |
 | `node-forwarder-mock`   | Mock of the Node Forwarder API                                   | http://localhost:${NODE_FORWARDER_MOCK_PORT} (default 3004)    | [node-forwarder-mock/README.md](node-forwarder-mock/README.md)      |
+
 `psp-mock` stands in for the external PSP, called by `pagopa-posgw-psp-service`;
 `psp-service-mock` stands in for `pagopa-posgw-psp-service` itself, called by
 `pagopa-posgw-ci-service`.
