@@ -52,8 +52,14 @@ module.exports = async function (req, res, next) {
     reason: 'Forwarding request to upstream service',
   });
 
-  try {  
-    const targetUrl = new URL(`${uri}${port ? `:${port}` : ''}${path}`);
+  try { 
+    // remove all the initial slashes from the URI
+    const cleanHost = uri.replace(/^\/+/, '');
+    const baseUrl = cleanHost.startsWith('http') ? cleanHost : `http://${cleanHost}`;
+
+    const origin = `${baseUrl}${port ? `:${port}` : ''}`;
+    
+    const targetUrl = new URL(path || '', origin);
     const headers = {};
 
     if (requestId) {
