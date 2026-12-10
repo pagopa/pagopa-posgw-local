@@ -354,6 +354,19 @@ services:
     networks:
       - pagopa-posgw-net
 
+  node-forwarder-mock:
+    container_name: node-forwarder-mock
+    build:
+      context: .
+      dockerfile: node-forwarder-mock/Dockerfile.node-forwarder-mock
+    ports:
+      - "${NODE_FORWARDER_MOCK_PORT}:3000"
+    volumes:
+      - ./node-forwarder-mock/node-forwarder-mock.json:/config/node-forwarder-server.json
+      - ./node-forwarder-mock/middleware.js:/config/middleware.js:ro
+    networks:
+      - pagopa-posgw-net  
+      
   psp-service-mock:
     container_name: psp-service-mock
     build:
